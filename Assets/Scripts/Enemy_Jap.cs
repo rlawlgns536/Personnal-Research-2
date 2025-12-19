@@ -45,7 +45,7 @@ public class Enemy_Jap : MonoBehaviour
         }
         if (enemy_hp <= 0)
         {
-            GoldSystem.gold += 100;
+            GoldSystem.gold += 1000;
             gameObject.tag = "Enemy_Jap";
             Player.hp_delta = 0;
             SceneManager.LoadScene("Village");

@@ -20,26 +20,19 @@ public class Enemy_Finalboss : MonoBehaviour
         {
             if (Skill2.skill2_on == false)
             {
-                enemy_attackpower = enemy_attackpower + enemyturn * 30;
-                enemy_hp = enemy_hp + enemyturn * 30;
-                Button_Target.turn += 1;
+                if (enemyturn == 1)
+                {
+                    Player.hp_delta = enemy_attackpower;
+                    enemy_attackpower = enemy_attackpower + enemyturn * 30;
+                    Button_Target.turn += 1;
+                }
+                else if (enemyturn == 0)
+                {
+                    Button_Target.turn += 0;
+                }
+                    
             }
-            else if ((Skill2.skill2_on == true || enemyturn == 0) && this.gameObject.tag == "Fighting")
-            {
-                Button_Target.turn += 0;
-            }
-
-
-            Player.hp_delta = enemy_attackpower;
-            if (Skill2.skill2_on == false && enemyturn == 1 && this.gameObject.tag == "Fighting")
-            {
-                Button_Target.turn += 1;
-            }
-            else if (Skill2.skill2_on == true && enemyturn == 1 && this.gameObject.tag == "Fighting")
-            {
-                Button_Target.turn += 1;
-                Skill2.skill2_on = false;
-            }
+            
 
         }
         if (enemy_hp <= 0 && this.gameObject.tag == "Fighting")

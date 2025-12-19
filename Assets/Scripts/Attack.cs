@@ -12,15 +12,15 @@ public class Attack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        Debug.Log(Enemy_middleboss.enemy_hp);
-        Debug.Log(Enemy_Jap.enemy_hp);
-        Debug.Log(Enemy_Finalboss.enemy_hp);
+        GameObject enemy = GameObject.FindWithTag("Fighting");
+        Debug.Log(enemy);
     }
     public void OnButtonClicked()
     {
+        GameObject enemy = GameObject.FindWithTag("Fighting");
         if (Button_Target.target == true)
         {
-            GameObject enemy = GameObject.FindWithTag("Fighting");
+            
             if (enemy.name == "Enemy")
             {
                 Enemy_Jap.enemy_hp -= Player.attackpower_total;
@@ -29,7 +29,7 @@ public class Attack : MonoBehaviour
                 tex = 1;
                 Button_Target.turn += 1;
             }
-            else if (enemy.name == "Enemy (2)")
+            else if (enemy.name == "Enemy (1)")
             {
                 Enemy_middleboss.enemy_hp -= Player.attackpower_total;
                 Debug.Log(Enemy_middleboss.enemy_hp);
@@ -37,7 +37,7 @@ public class Attack : MonoBehaviour
                 tex = 1;
                 Button_Target.turn += 1;
             }
-            else if (enemy.name == "Enemy (1)")
+            else if (enemy.name == "Enemy (2)")
             {
                 Enemy_Finalboss.enemy_hp -= Player.attackpower_total;
                 Debug.Log(Enemy_Finalboss.enemy_hp);

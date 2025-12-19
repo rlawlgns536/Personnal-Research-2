@@ -26,41 +26,41 @@ public class PlayerItem : MonoBehaviour
         {
             Player.attackpower_add = 90;
         }
-        else if (stonesword == true)
+        if (stonesword == true)
         {
             Player.attackpower_add = 315;
         }
-        else if (iron_shortsword == true)
+        if (iron_shortsword == true)
         {
             Player.attackpower_add = 540;
         }
-        else if (iron_sword == true)
+        if (iron_sword == true)
         {
             Player.attackpower_add = 765;
         }
-        else if (swordofidea == true)
+        if (swordofidea == true)
         {
             Player.attackpower_add = 990;
         }
-        else if (featherarmor == true)
+        if (featherarmor == true)
         {
             Player.hp_add = 1120;
         }
-        else if (rags == true)
+        if (rags == true)
         {
-            Player.hp_add = 920;
+            Player.hp_add = 9020;
         }
-        else if (containgironcloths == true)
+        if (containgironcloths == true)
         {
-            Player.hp_add = 1520;
+            Player.hp_add = 9620;
         }
-        else if (ironarmor == true)
+        if (ironarmor == true)
         {
-            Player.hp_add = 2120;
+            Player.hp_add = 10220;
         }
-        else if (armorofidea == true)
+        if (armorofidea == true)
         {
-            Player.hp_add = 3000;
+            Player.hp_add = 12400;
         }
     }
 }

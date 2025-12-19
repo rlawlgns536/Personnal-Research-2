@@ -9,19 +9,20 @@ public class Player : MonoBehaviour
     private int d = 0;
     public static int hp_default = 100;
     public static int hp_delta = 0;
-    public static int hp_add = 900;
+    public static int hp_add = 9000;
     public static float hp_total = hp_default + hp_add;
     public static int mp_default = 100;
     public static int mp_delta = 0;
     public static int mp_add = 100;
     public static int mp_total = mp_default + mp_add;
-    public static int attackpower_df = 50;
+    public static int attackpower_df = 250;
     public static int attackpower_add = 0;
     public static int attackpower_total = attackpower_df + attackpower_add;
     public static float atk_pure = attackpower_total;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        hp_total = hp_default + hp_add;
         attackpower_total = attackpower_df + attackpower_add;
         hp_total = hp_default;
         atk_pure = attackpower_total;
@@ -32,8 +33,13 @@ public class Player : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        atk_pure = attackpower_total;
         Debug.Log(hp_total);
-        hp_total -= hp_delta;
+        if (hp_delta > 0)
+        {
+            hp_total -= hp_delta;
+            Player.hp_delta = 0;
+        }
         if (Input.GetKey(KeyCode.W) && a == 0 && s == 0 && d == 0)
         {
             transform.Translate(0f, PlayerSpeed, 0f);
